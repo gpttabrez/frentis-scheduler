@@ -1,10 +1,21 @@
+name: Roll Delivery Dates
+
+on:
+  schedule:
+    - cron: '5 0 * * *'
+  workflow_dispatch:
+
+jobs:
+  roll:
+    runs-on: ubuntu-latest
+    steps:
       - name: Call Supabase Edge Function
+        env:
+          EDGE_URL: ${{ secrets.EDGE_URL }}
+          EDGE_TOKEN: ${{ secrets.EDGE_TOKEN }}
         run: |
           echo "Calling: $EDGE_URL"
           curl --fail --show-error --location \
             -X POST "$EDGE_URL" \
             -H "Authorization: Bearer $EDGE_TOKEN" \
             -H "Content-Type: application/json"
-        env:
-          EDGE_URL: ${{ secrets.EDGE_URL }}
-          EDGE_TOKEN: ${{ secrets.EDGE_TOKEN }}
