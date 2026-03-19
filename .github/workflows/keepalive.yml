@@ -1,0 +1,15 @@
+name: Keep CreatorCloud Alive
+
+on:
+  schedule:
+    - cron: "0 * * * *"   # every 1 hour
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping CreatorCloud
+        run: |
+          echo "Pinging CreatorCloud..."
+          curl -I https://creatorcloud.in
