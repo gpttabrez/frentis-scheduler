@@ -9,7 +9,12 @@ jobs:
   ping:
     runs-on: ubuntu-latest
     steps:
-      - name: Ping CreatorCloud
+      - name: Ping Frontend (Vercel)
         run: |
-          echo "Pinging CreatorCloud..."
+          echo "Pinging Frontend..."
           curl -I https://creatorcloud.in
+
+      - name: Ping Supabase Backend
+        run: |
+          echo "Pinging Supabase..."
+          curl -I https://fwoeqynclmkzsfjeenoh.supabase.co/functions/v1/health
